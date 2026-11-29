@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Event details | CampusConnect</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main class="container narrow">
+  <a class="back-link" th:href="@{/events}">← Back to events</a>
+  <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="alert error" th:if="${errorMessage}" th:text="${errorMessage}"></div>
+  <section class="detail-hero"><span class="category-pill" th:text="${event.category}">Category</span>
+    <h1 th:text="${event.title}">Event title</h1><p th:text="${event.description}">Description</p></section>
+  <div class="detail-layout">
+    <section class="panel">
+      <h2>Event information</h2>
+      <div class="detail-row"><span>⌖</span><div><small>VENUE</small><strong th:text="${event.venue}">Venue</strong></div></div>
+      <div class="detail-row"><span>◷</span><div><small>DATE & TIME</small><strong th:text="${#temporals.format(event.eventDateTime, 'EEEE, dd MMMM yyyy · hh:mm a')}">Date</strong></div></div>
+      <div class="detail-row"><span>♧</span><div><small>SEATS</small><strong><span th:text="${registeredCount}">0</span> / <span th:text="${event.capacity}">100</span> registered</strong></div></div>
+      <div class="capacity-track"><span th:style="'width:' + ${event.capacity > 0 ? (registeredCount * 100 / event.capacity) : 0} + '%'"></span></div>
+      <form sec:authorize="hasRole('STUDENT')" th:action="@{/events/{id}/register(id=${event.id})}" method="post">
+        <button class="btn btn-primary full" type="submit">Register for this event →</button>
+      </form>
+      <div sec:authorize="hasRole('ADMIN')" class="button-row">
+        <a class="btn btn-primary" th:href="@{/admin/events/{id}/edit(id=${event.id})}">Edit event</a>
+        <form th:action="@{/admin/events/{id}/delete(id=${event.id})}" method="post" onsubmit="return confirm('Delete this event and its registrations?')">
+          <button class="btn btn-danger" type="submit">Delete</button>
+        </form>
+      </div>
+    </section>
+    <aside class="panel" sec:authorize="hasRole('ADMIN')">
+      <h2>Attendee list</h2>
+      <p class="muted" th:if="${#lists.isEmpty(registrations)}">No students have registered yet.</p>
+      <div class="attendee" th:each="registration : ${registrations}">
+        <span class="avatar" th:text="${#strings.substring(registration.studentUsername,0,1).toUpperCase()}">S</span>
+        <div><strong th:text="${registration.studentUsername}">student</strong><small th:text="${#temporals.format(registration.registeredAt, 'dd MMM, hh:mm a')}">Time</small></div>
+      </div>
+    </aside>
+  </div>
+</main>
+<footer class="footer">CampusConnect · Bringing campus life together</footer>
+</body>
+</html>

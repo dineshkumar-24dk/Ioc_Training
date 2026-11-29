@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard | CampusConnect</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main class="container">
+  <section class="welcome-row">
+    <div><span class="eyebrow">CAMPUS OVERVIEW</span><h1>Good to see you, <span th:text="${username}">there</span>.</h1>
+      <p class="muted">Here’s what’s happening across your campus.</p></div>
+    <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary" th:href="@{/admin/events/new}">＋ Create event</a>
+    <a sec:authorize="hasRole('STUDENT')" class="btn btn-primary" th:href="@{/events}">Explore events →</a>
+  </section>
+  <div class="stats-grid">
+    <article class="stat-card"><div class="stat-icon purple">✦</div><span>Total events</span><strong th:text="${totalEvents}">0</strong><small>All events in the portal</small></article>
+    <article class="stat-card"><div class="stat-icon orange">◷</div><span>Upcoming events</span><strong th:text="${upcomingEvents}">0</strong><small>Ready for you to explore</small></article>
+    <article class="stat-card"><div class="stat-icon green">♧</div><span>Registrations</span><strong th:text="${totalRegistrations}">0</strong><small>Student sign-ups so far</small></article>
+  </div>
+  <section class="section-heading"><div><span class="eyebrow">DON'T MISS OUT</span><h2>Upcoming events</h2></div><a class="text-link" th:href="@{/events}">View all events →</a></section>
+  <div class="event-grid" th:if="${!#lists.isEmpty(events)}">
+    <article class="event-card" th:each="event,iter : ${events}">
+      <div class="event-banner" th:classappend="${iter.index % 3 == 0 ? 'banner-purple' : (iter.index % 3 == 1 ? 'banner-orange' : 'banner-blue')}">
+        <span class="category-pill" th:text="${event.category}">Workshop</span><span class="banner-symbol">✳</span>
+      </div>
+      <div class="event-content"><h3 th:text="${event.title}">Event title</h3><p th:text="${event.description}">Description</p>
+        <div class="event-meta"><span>⌖ <span th:text="${event.venue}">Venue</span></span>
+          <span>◷ <span th:text="${#temporals.format(event.eventDateTime, 'dd MMM yyyy, hh:mm a')}">Date</span></span></div>
+        <a class="text-link" th:href="@{/events/{id}(id=${event.id})}">Explore event →</a>
+      </div>
+    </article>
+  </div>
+  <div class="empty-state" th:if="${#lists.isEmpty(events)}"><div class="empty-icon">✳</div><h3>No upcoming events yet</h3><p>New campus experiences will appear here.</p>
+    <a sec:authorize="hasRole('ADMIN')" class="btn btn-primary" th:href="@{/admin/events/new}">Create the first event</a></div>
+</main>
+<footer class="footer">CampusConnect · Bringing campus life together</footer>
+</body>
+</html>

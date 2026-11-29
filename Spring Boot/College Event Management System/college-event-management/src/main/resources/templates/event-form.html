@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title th:text="${pageTitle} + ' | CampusConnect'">Event form</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main class="container form-container">
+  <a class="back-link" th:href="@{/events}">← Back to events</a>
+  <section class="form-card">
+    <span class="eyebrow">EVENT MANAGEMENT</span><h1 th:text="${pageTitle}">Create event</h1>
+    <p class="muted">Share the details so students can discover and join your event.</p>
+    <form th:object="${event}" th:action="${event.id == null} ? @{/admin/events} : @{/admin/events/{id}/edit(id=${event.id})}" method="post">
+      <div class="form-grid">
+        <div class="field full-field"><label>Event title</label><input th:field="*{title}" placeholder="e.g. Annual Tech Symposium"><small class="field-error" th:errors="*{title}"></small></div>
+        <div class="field"><label>Category</label><select th:field="*{category}">
+          <option value="">Select category</option><option>Technical</option><option>Cultural</option><option>Workshop</option><option>Sports</option><option>Seminar</option><option>Other</option>
+        </select><small class="field-error" th:errors="*{category}"></small></div>
+        <div class="field"><label>Venue</label><input th:field="*{venue}" placeholder="e.g. Main Auditorium"><small class="field-error" th:errors="*{venue}"></small></div>
+        <div class="field"><label>Date and time</label><input type="datetime-local" th:field="*{eventDateTime}"><small class="field-error" th:errors="*{eventDateTime}"></small></div>
+        <div class="field"><label>Registration capacity</label><input type="number" min="1" th:field="*{capacity}" placeholder="e.g. 150"><small class="field-error" th:errors="*{capacity}"></small></div>
+        <div class="field full-field"><label>Description</label><textarea rows="5" th:field="*{description}" placeholder="Tell students what this event is about..."></textarea><small class="field-error" th:errors="*{description}"></small></div>
+      </div>
+      <div class="button-row"><button class="btn btn-primary" type="submit">Save event →</button><a class="btn btn-ghost" th:href="@{/events}">Cancel</a></div>
+    </form>
+  </section>
+</main>
+</body>
+</html>

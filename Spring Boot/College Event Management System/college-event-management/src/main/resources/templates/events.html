@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Events | CampusConnect</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main class="container">
+  <section class="page-heading"><span class="eyebrow">CAMPUS CALENDAR</span><h1>Explore events</h1><p class="muted">Find your next opportunity to learn, connect and create.</p></section>
+  <div class="alert success" th:if="${successMessage}" th:text="${successMessage}"></div>
+  <div class="event-grid" th:if="${!#lists.isEmpty(events)}">
+    <article class="event-card" th:each="event,iter : ${events}">
+      <div class="event-banner" th:classappend="${iter.index % 3 == 0 ? 'banner-purple' : (iter.index % 3 == 1 ? 'banner-orange' : 'banner-blue')}">
+        <span class="category-pill" th:text="${event.category}">Category</span><span class="banner-symbol">✳</span>
+      </div>
+      <div class="event-content"><h3 th:text="${event.title}">Title</h3><p th:text="${event.description}">Description</p>
+        <div class="event-meta"><span>⌖ <span th:text="${event.venue}">Venue</span></span>
+          <span>◷ <span th:text="${#temporals.format(event.eventDateTime, 'dd MMM yyyy, hh:mm a')}">Date</span></span></div>
+        <a class="text-link" th:href="@{/events/{id}(id=${event.id})}">View details →</a>
+      </div>
+    </article>
+  </div>
+  <div class="empty-state" th:if="${#lists.isEmpty(events)}"><div class="empty-icon">✳</div><h3>No events found</h3><p>Check back soon for new campus events.</p></div>
+</main>
+<footer class="footer">CampusConnect · Bringing campus life together</footer>
+</body>
+</html>

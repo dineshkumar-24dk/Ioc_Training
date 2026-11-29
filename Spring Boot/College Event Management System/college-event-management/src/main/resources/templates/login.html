@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in | CampusConnect</title><link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+  <main class="login-shell">
+    <section class="login-visual">
+      <div class="visual-brand"><span class="brand-mark">C</span> CampusConnect</div>
+      <div class="visual-copy">
+        <span class="eyebrow light">YOUR CAMPUS. YOUR COMMUNITY.</span>
+        <h1>Make every<br><em>moment</em> count.</h1>
+        <p>Discover experiences, meet your people, and make campus life unforgettable.</p>
+      </div>
+      <div class="visual-footer">COLLEGE EVENT MANAGEMENT PORTAL</div>
+    </section>
+    <section class="login-form-wrap">
+      <div class="login-form">
+        <span class="eyebrow">WELCOME BACK</span>
+        <h2>Sign in to your account</h2>
+        <p class="muted">Enter your campus credentials to continue.</p>
+        <div class="alert success" th:if="${param.logout}">You have been signed out.</div>
+        <div class="alert error" th:if="${param.error}">Invalid username or password.</div>
+        <form th:action="@{/login}" method="post">
+          <label>Username</label><input type="text" name="username" placeholder="Enter username" required autofocus>
+          <label>Password</label><input type="password" name="password" placeholder="Enter password" required>
+          <button class="btn btn-primary full" type="submit">Sign in <span>→</span></button>
+        </form>
+        <div class="demo-box">
+          <strong>Demo access</strong>
+          <div><span>Admin</span><code>admin / Admin@123</code></div>
+          <div><span>Student</span><code>student / Student@123</code></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

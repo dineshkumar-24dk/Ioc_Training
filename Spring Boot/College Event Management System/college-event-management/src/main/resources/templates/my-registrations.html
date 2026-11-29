@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My registrations | CampusConnect</title><link rel="stylesheet" th:href="@{/css/style.css}"></head>
+<body>
+<div th:replace="~{fragments/navbar :: nav}"></div>
+<main class="container">
+  <section class="page-heading"><span class="eyebrow">YOUR CAMPUS JOURNEY</span><h1>My registrations</h1><p class="muted">All the events you have signed up for, in one place.</p></section>
+  <div class="registration-list" th:if="${!#lists.isEmpty(registrations)}">
+    <article class="registration-item" th:each="registration : ${registrations}">
+      <div class="registration-date"><strong th:text="${#temporals.format(registration.event.eventDateTime, 'dd')}">12</strong><span th:text="${#temporals.format(registration.event.eventDateTime, 'MMM')}">APR</span></div>
+      <div class="registration-info"><span class="eyebrow" th:text="${registration.event.category}">CATEGORY</span><h3 th:text="${registration.event.title}">Event title</h3>
+        <p th:text="${registration.event.venue}">Venue</p></div>
+      <a class="text-link" th:href="@{/events/{id}(id=${registration.event.id})}">Details →</a>
+    </article>
+  </div>
+  <div class="empty-state" th:if="${#lists.isEmpty(registrations)}"><div class="empty-icon">♧</div><h3>Your event list is waiting</h3><p>Explore campus events and register for something exciting.</p><a class="btn btn-primary" th:href="@{/events}">Explore events →</a></div>
+</main>
+</body>
+</html>
